@@ -1,0 +1,61 @@
+# =============================================================================
+# RoboOps AI — Docker Ignore
+# =============================================================================
+# Keeps the build context small and prevents secrets from leaking into images.
+# =============================================================================
+
+# Dependencies (will be installed inside the container)
+node_modules
+frontend/node_modules
+backend/node_modules
+
+# Build artifacts (will be rebuilt inside the container)
+frontend/dist
+backend/dist
+
+# Version control
+.git
+.gitignore
+
+# IDE / Editor
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Tests & development
+tests/
+coverage/
+.nyc_output/
+dev-notes/
+docs/
+simulation/
+scripts/
+
+# CI / Config files not needed at runtime
+.eslintrc*
+.prettierrc*
+tsconfig*.tsbuildinfo
+BUILD_PLAN.md
+ROBOOPS_AI_COMPLETE_PROJECT_PLAN.md
+*.md
+
+# Docker (prevent recursive context)
+deployment/Dockerfile
+deployment/docker-compose.yml
+deployment/.dockerignore

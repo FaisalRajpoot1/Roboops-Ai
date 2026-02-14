@@ -1,0 +1,607 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0f;
+  --color-foreground: #f8fafc;
+  --color-card: #111827;
+  --color-card-foreground: #f1f5f9;
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #1e293b;
+  --color-secondary-foreground: #cbd5e1;
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #1e293b;
+  --color-accent-foreground: #f1f5f9;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #1e293b;
+  --color-input: #1e293b;
+  --color-ring: #3b82f6;
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-info: #3b82f6;
+
+  --color-robot-active: #22c55e;
+  --color-robot-idle: #eab308;
+  --color-robot-charging: #3b82f6;
+  --color-robot-error: #ef4444;
+
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-sm: 0.25rem;
+}
+
+/* Light theme overrides */
+.light {
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1e293b;
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e2e8f0;
+  --color-secondary-foreground: #475569;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-accent: #e2e8f0;
+  --color-accent-foreground: #1e293b;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #cbd5e1;
+  --color-input: #e2e8f0;
+  --color-ring: #3b82f6;
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-info: #2563eb;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}
+
+/* ================================================================
+   ANIMATIONS & UTILITY CLASSES
+   ================================================================ */
+
+/* -- Fade In (page transitions, general reveals) -- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 400ms ease-out both;
+}
+
+/* -- Slide Up (cards, panels appearing) -- */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 400ms ease-out both;
+}
+
+/* -- Staggered slide-up delays for stat cards -- */
+.animate-slide-up-delay-1 { animation: slideUp 400ms ease-out 50ms both; }
+.animate-slide-up-delay-2 { animation: slideUp 400ms ease-out 100ms both; }
+.animate-slide-up-delay-3 { animation: slideUp 400ms ease-out 150ms both; }
+.animate-slide-up-delay-4 { animation: slideUp 400ms ease-out 200ms both; }
+.animate-slide-up-delay-5 { animation: slideUp 400ms ease-out 250ms both; }
+.animate-slide-up-delay-6 { animation: slideUp 400ms ease-out 300ms both; }
+
+/* -- Slide In from left (sidebar active indicator) -- */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 300ms ease-out both;
+}
+
+/* -- Live pulse (breathing effect for live indicators) -- */
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+.animate-live-pulse {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+/* -- Glow effect for active robot status -- */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 4px 0 currentColor;
+  }
+  50% {
+    box-shadow: 0 0 12px 2px currentColor;
+  }
+}
+
+.animate-glow {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* -- Skeleton loading shimmer -- */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary) 25%,
+    var(--color-muted) 37%,
+    var(--color-secondary) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.375rem;
+}
+
+/* -- Typing dots for AI copilot -- */
+@keyframes typingDot {
+  0%, 60%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-typing-dot {
+  animation: typingDot 1.4s ease-in-out infinite;
+}
+
+.animate-typing-dot-delay-1 {
+  animation: typingDot 1.4s ease-in-out 0.2s infinite;
+}
+
+.animate-typing-dot-delay-2 {
+  animation: typingDot 1.4s ease-in-out 0.4s infinite;
+}
+
+/* -- Message appear (chat messages slide up + fade) -- */
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-message-appear {
+  animation: messageAppear 300ms ease-out both;
+}
+
+/* -- Number count-up visual effect (tabular flicker) -- */
+@keyframes countUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-count-up {
+  animation: countUp 500ms ease-out both;
+}
+
+/* -- Shimmer on progress bars -- */
+@keyframes progressShimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.progress-bar-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: progressShimmer 2s ease-in-out infinite;
+}
+
+/* -- Card lift on hover -- */
+.card-hover-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(59, 130, 246, 0.08),
+              0 4px 12px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* -- Notification badge bounce -- */
+@keyframes badgeBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-badge-bounce {
+  animation: badgeBounce 2s ease-in-out infinite;
+}
+
+/* -- Tooltip for collapsed sidebar -- */
+.sidebar-tooltip {
+  position: relative;
+}
+
+.sidebar-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) scale(0.95);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-tooltip:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* -- Subtle grid background pattern for dashboard -- */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* -- Float/bob animation for empty state icons -- */
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatBob 3s ease-in-out infinite;
+}
+
+/* -- Spin slow (branded spinner) -- */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 2s linear infinite;
+}
+
+/* -- Dot spinner (modern loading dots) -- */
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-dot-pulse {
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+.animate-dot-pulse-delay-1 {
+  animation: dotPulse 1.4s ease-in-out 0.16s infinite;
+}
+
+.animate-dot-pulse-delay-2 {
+  animation: dotPulse 1.4s ease-in-out 0.32s infinite;
+}
+
+/* -- Scale in (modal, dropdown appear) -- */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 200ms ease-out both;
+}
+
+/* -- Fade out for backdrop -- */
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop {
+  animation: fadeInBackdrop 200ms ease-out both;
+}
+
+/* -- Battery color transition helper -- */
+.battery-transition {
+  transition: color 500ms ease, background-color 500ms ease;
+}
+
+/* -- Slide in from left (decision log entries) -- */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-from-left {
+  animation: slideInFromLeft 350ms ease-out both;
+}
+
+/* -- Flash highlight for new entries -- */
+@keyframes flashHighlight {
+  0% {
+    background-color: rgba(59, 130, 246, 0.15);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-flash-highlight {
+  animation: flashHighlight 1.5s ease-out both;
+}
+
+/* -- Brain pulse for AI widget -- */
+@keyframes brainPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(139, 92, 246, 0.3));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6));
+    transform: scale(1.05);
+  }
+}
+
+.animate-brain-pulse {
+  animation: brainPulse 2.5s ease-in-out infinite;
+}
+
+/* -- Sparkle rotation for decorative icons -- */
+@keyframes sparkleRotate {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.animate-sparkle {
+  animation: sparkleRotate 4s ease-in-out infinite;
+}
+
+/* -- Confidence bar fill animation -- */
+@keyframes fillBar {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-fill-bar {
+  animation: fillBar 600ms ease-out both;
+}
+
+/* -- Counter increment visual effect -- */
+@keyframes counterPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-counter-pop {
+  animation: counterPop 300ms ease-out;
+}
+
+/* -- PWA safe area for bottom nav on iOS -- */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ================================================================
+   LIVE STATS TICKER
+   ================================================================ */
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-scroll {
+  animation: tickerScroll 30s linear infinite;
+}
+
+/* ================================================================
+   STAT VALUE GLOW (triggered on live value change)
+   ================================================================ */
+@keyframes statValueGlow {
+  0% {
+    text-shadow: 0 0 8px rgba(59, 130, 246, 0.8), 0 0 16px rgba(59, 130, 246, 0.4);
+  }
+  100% {
+    text-shadow: none;
+  }
+}
+
+.stat-value-glow {
+  animation: statValueGlow 800ms ease-out both;
+}
+
+/* ================================================================
+   MILESTONE CELEBRATION
+   ================================================================ */
+@keyframes milestoneGlow {
+  0% {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.4);
+  }
+  100% {
+    text-shadow: 0 0 6px rgba(59, 130, 246, 0.3);
+  }
+}
+
+.milestone-number-glow {
+  animation: milestoneGlow 1.5s ease-in-out infinite alternate;
+}
+
+/* ================================================================
+   ACCESSIBILITY
+   ================================================================ */
+.high-contrast {
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-card: #0a0a0a;
+  --color-border: #ffffff;
+  --color-muted-foreground: #d4d4d4;
+  --color-primary: #60a5fa;
+}
+
+.large-text {
+  font-size: 118%;
+}
+
+.large-text .text-xs {
+  font-size: 0.85rem;
+}
+
+.large-text .text-sm {
+  font-size: 1rem;
+}
+
+.reduce-motion * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+.focus-visible *:focus {
+  outline: 3px solid #60a5fa !important;
+  outline-offset: 2px !important;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "RoboOps AI - Fleet Operations Platform",
+  "short_name": "RoboOps AI",
+  "description": "AI-Powered Operations Platform for Autonomous Robot Fleets",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#6366f1",
+  "orientation": "any",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "64x64", "type": "image/x-icon" },
+    { "src": "/favicon.ico", "sizes": "192x192", "type": "image/x-icon", "purpose": "any maskable" }
+  ]
+}
